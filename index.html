@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player de "Pretty When You Cry" Slowed + Reverb</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* CSS será inserido aqui */
+        body {
+            display: flex;
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: center; /* Centraliza verticalmente (se body tiver altura definida) */
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f400; /* Cor de fundo da página */
+            font-family: Arial, sans-serif;
+        }
+
+        .music-player {
+            width: 200px;
+            padding: 20px;
+            background-color: #ffffff00;
+            border: 2px solid #333; /* Borda um pouco mais "grossa" */
+            border-radius: 25px; /* Levemente arredondada */
+            display: flex;
+            flex-direction: column;
+            box-shadow: none; /* Remove qualquer sombreamento padrão */
+        }
+
+        .song-info {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .song-info .title {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .song-info .artist {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .control-button {
+            background: none;
+            border: none;
+            color: #333;
+            font-size: 1.5em;
+            cursor: pointer;
+            outline: none;
+            padding: 5px 10px;
+            transition: color 0.2s;
+        }
+
+        .control-button:hover {
+            color: #d6d6d6; /* Cor ao passar o mouse */
+        }
+
+        #playPauseButton {
+            font-size: 2em; /* Botão Play/Pause maior */
+        }
+
+        .time-display {
+            text-align: right;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="music-player">
+        <div class="song-info">
+            <span class="title">Pretty When You Cry</span>
+            <span class="artist">by Lana del Rey</span>
+        </div>
+        
+        <audio id="myAudio" src="pretty_when_you_cry.mp3"></audio> <div class="controls">
+            <button class="control-button" id="rewindButton" title="Retroceder 5s">
+                <i class="fas fa-backward-step"></i> </button>
+
+            <button class="control-button" id="playPauseButton" title="Play">
+                <i class="fas fa-play"></i> </button>
+
+            <button class="control-button" id="forwardButton" title="Avançar 5s">
+                <i class="fas fa-forward-step"></i> </button>
+        </div>
+
+        <div class="time-display">
+            <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript será inserido aqui
+        const audio = document.getElementById('myAudio');
+        const playPauseButton = document.getElementById('playPauseButton');
+        const playPauseIcon = playPauseButton.querySelector('i');
+        const rewindButton = document.getElementById('rewindButton');
+        const forwardButton = document.getElementById('forwardButton');
+        const currentTimeDisplay = document.getElementById('currentTime');
+        const durationDisplay = document.getElementById('duration');
+
+        // Função para formatar o tempo (segundos para M:SS)
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // 1. Funcionalidade Play/Pause
+        playPauseButton.addEventListener('click', () => {
+            if (audio.paused || audio.ended) {
+                audio.play();
+                playPauseIcon.classList.remove('fa-play');
+                playPauseIcon.classList.add('fa-pause');
+                playPauseButton.title = "Pause";
+            } else {
+                audio.pause();
+                playPauseIcon.classList.remove('fa-pause');
+                playPauseIcon.classList.add('fa-play');
+                playPauseButton.title = "Play";
+            }
+        });
+
+        // 2. Funcionalidade Retroceder
+        rewindButton.addEventListener('click', () => {
+            audio.currentTime -= 5;
+        });
+
+        // 3. Funcionalidade Avançar
+        forwardButton.addEventListener('click', () => {
+            audio.currentTime += 5;
+        });
+
+        // 4. Exibir Duração total
+        audio.addEventListener('loadedmetadata', () => {
+            durationDisplay.textContent = formatTime(audio.duration);
+        });
+
+        // 5. Atualizar tempo corrente
+        audio.addEventListener('timeupdate', () => {
+            currentTimeDisplay.textContent = formatTime(audio.currentTime);
+        });
+
+        // Caso a música termine, resetar o botão para 'Play'
+        audio.addEventListener('ended', () => {
+            playPauseIcon.classList.remove('fa-pause');
+            playPauseIcon.classList.add('fa-play');
+            playPauseButton.title = "Play";
+            audio.currentTime = 0; // Opcional: Volta para o início
+        });
+
+    </script>
+</body>
+</html>
